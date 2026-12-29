@@ -69,9 +69,12 @@ var xanImplementedSubcommands = map[string]xanSubcommand{
 	},
 	"count": {
 		Summary:     "Count rows",
-		Usage:       "xan count [FILE]",
-		Description: "Count data rows excluding the header.",
-		Run:         xanRunCount,
+		Usage:       "xan count [OPTIONS] [FILE]",
+		Description: "Count CSV records, excluding the header by default.",
+		Options: []string{
+			"-n, --no-headers  include the first row in the count",
+		},
+		Run: xanRunCount,
 	},
 	"dedup": {
 		Summary:     "Remove duplicates",
