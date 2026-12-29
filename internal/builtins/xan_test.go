@@ -99,6 +99,23 @@ func TestXanBasicCommands(t *testing.T) {
 				script:  "printf 'a\n1\n2\n3\n' | xan count",
 				wantOut: "3\n",
 			},
+			{
+				name:    "no headers counts records, not lines",
+				files:   map[string]string{"/notes.csv": "1,\"first\nline\"\n2,second\n"},
+				script:  "xan count -n /notes.csv",
+				wantOut: "2\n",
+			},
+			{
+				name:    "no headers counts a single record on stdin",
+				script:  "printf 'a,b\n' | xan count --no-headers",
+				wantOut: "1\n",
+			},
+			{
+				name:    "no headers with empty input",
+				files:   map[string]string{"/empty.csv": ""},
+				script:  "xan count -n /empty.csv",
+				wantOut: "0\n",
+			},
 		}
 
 		for _, tc := range cases {

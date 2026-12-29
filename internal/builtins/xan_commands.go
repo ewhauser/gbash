@@ -62,7 +62,12 @@ func xanRunCount(ctx context.Context, inv *Invocation, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(inv.Stdout, "%d\n", len(table.Rows))
+	noHeaders := slices.Contains(args, "-n") || slices.Contains(args, "--no-headers")
+	count := len(table.Rows)
+	if noHeaders && len(table.Headers) > 0 {
+		count++
+	}
+	_, err = fmt.Fprintf(inv.Stdout, "%d\n", count)
 	return err
 }
 
