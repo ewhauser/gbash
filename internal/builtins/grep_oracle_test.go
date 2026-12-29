@@ -108,6 +108,13 @@ func TestGrepMatchesRipgrep(t *testing.T) {
 			},
 		},
 		{
+			name:  "count-includes-zero",
+			stdin: "miss\n",
+			buildArgs: func(string) ([]string, []string) {
+				return []string{"-c", "hit"}, []string{"-c", "--include-zero", "hit"}
+			},
+		},
+		{
 			name: "files-with-matches",
 			setup: func(t *testing.T, workDir string) {
 				writeHostFile(t, workDir, "a.txt", "hit\n")

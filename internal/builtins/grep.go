@@ -574,6 +574,10 @@ func grepSearchContent(matcher grepMatcher, data []byte, name string, showName b
 			}
 		}
 
+		if selectedLines == 0 && opts.commandName == "rg" {
+			return grepSearchResult{}
+		}
+
 		prefix := ""
 		if showName {
 			prefix = name + ":"
