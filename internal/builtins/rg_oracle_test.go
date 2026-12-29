@@ -173,6 +173,23 @@ func TestRGMatchesRipgrep(t *testing.T) {
 			},
 		},
 		{
+			name: "count-omits-nonmatching-files",
+			setup: func(t *testing.T, workDir string) {
+				writeHostFile(t, workDir, "a.txt", "hit hit\nhit\n")
+				writeHostFile(t, workDir, "b.txt", "miss\n")
+			},
+			buildArgs: func(string) ([]string, []string) {
+				return []string{"-c", "hit", "."}, []string{"-c", "hit", "."}
+			},
+		},
+		{
+			name:  "count-no-match-stdin",
+			stdin: "miss\n",
+			buildArgs: func(string) ([]string, []string) {
+				return []string{"--count", "hit"}, []string{"--count", "hit"}
+			},
+		},
+		{
 			name:       "files-mode",
 			sortStdout: true,
 			setup: func(t *testing.T, workDir string) {
